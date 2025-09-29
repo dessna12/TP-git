@@ -1,4 +1,4 @@
-# 📝 TP 3 Git – Gestion des conflits (suite TP 2)
+# 📝 TP 3 Git – Gestion des conflits
 
 ## 🎯 Objectif
 Apprendre à **détecter et comprendre les conflits Git** lors de merges et rebase, en continuant le travail des TP précédents.
