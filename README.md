@@ -1,46 +1,73 @@
-# 📝 TP 3 Git – Gestion des conflits (suite TP 2)
+# 📝 TP Git – Commandes de base
 
 ## 🎯 Objectif
-Apprendre à **détecter et comprendre les conflits Git** lors de merges et rebase, en continuant le travail des TP précédents.
+Pratiquer les commandes essentielles de Git sur un dépôt local, sans utiliser les branches ni les merges.
 
 ---
 
-## 1. Préparer les branches pour générer un conflit
-- À partir du dépôt du TP 2, assure-toi que tu as `main` et des branches comme `feature1` et `feature2`.
-- Modifie **le même fichier** (`README.md` ou un autre fichier de test) dans **feature1** et **feature2** sur la **même ligne**.
-- Commit les modifications sur chaque branche.
+## 1. Initialisation
+- Crée un dossier de travail et entre dedans.
+- Initialise un dépôt Git.
+- Vérifie l’état du dépôt.
 
 ---
 
-## 2. Conflit avec merge
-- Reviens sur `main`.
-- Fusionne `feature1` dans `main`.
-- Fusionne maintenant `feature2` dans `main`.
-- Observe le conflit signalé par Git.
-- Ouvre le fichier en conflit et note les marqueurs.
-- Résous le conflit et commit la résolution.
+## 2. Premier commit
+- Crée un fichier `notes.txt` avec du texte.
+- Vérifie l’état du dépôt.
+- Ajoute le fichier au suivi.
+- Fais un commit avec un message explicite.
+- Affiche l’historique des commits.
 
 ---
 
-## 3. Conflit avec rebase
-- Crée une nouvelle branche `feature_rebase` à partir de `main`.
-- Fais des commits sur `feature_rebase` en modifiant le même fichier que sur `main`.
-- Sur `main`, fais un commit sur ce même fichier.
-- Rebase `feature_rebase` sur `main`.
-- Résous le conflit et continue le rebase.
+## 3. Modifier et valider
+- Ajoute une nouvelle ligne dans `notes.txt`.
+- Vérifie l’état.
+- Visualise les différences.
+- Ajoute le fichier et fais un nouveau commit.
+- Affiche l’historique sous forme condensée.
 
 ---
 
-## 4. Exercices pratiques
-- Générer un conflit volontaire sur un autre fichier (`notes.txt`) et le résoudre.
-- Visualiser l’historique après résolution avec `git log --oneline --graph --decorate`.
-- Supprimer les branches de test après résolution.
+## 4. Travailler avec plusieurs fichiers
+- Crée deux fichiers : `todo.txt` et `draft.txt`.
+- Ajoute uniquement `todo.txt` au suivi et fais un commit.
+- Vérifie que `draft.txt` reste non suivi.
+
+---
+
+## 5. Explorer l’historique
+- Affiche les détails d’un commit précis.
+- Montre les différences introduites par ce commit.
+- Affiche l’historique avec graphes.
+
+---
+
+## 6. Annuler un commit avec revert
+- Crée une modification dans `todo.txt` et fais un commit.
+- Annule ce commit avec `git revert -e` ou `git revert -n`.
+- Vérifie l’historique pour constater le commit de revert.
+
+---
+
+## 7. Revenir en arrière dans l’espace de travail
+- Modifie `notes.txt` puis annule les changements non ajoutés.
+- Modifie encore `notes.txt`, ajoute-le à l’index puis retire-le sans perdre les modifs.
+- Vérifie l’état à chaque étape.
+
+---
+
+## 8. Prendre des snapshots intermédiaires
+- Crée et commit un fichier `readme.md`.
+- Modifie `readme.md`.
+- Stocke les changements temporairement.
+- Vérifie l’état du dépôt.
+- Récupère les changements stockés.
 
 ---
 
 ## 🚀 Commandes à pratiquer
-`git merge`  
-`git rebase`  
-`git status`  
-`git add` / `git commit`  
-`git log --oneline --graph --decorate
+`git init`, `git status`, `git add`, `git commit`, `git log`, `git log --oneline`,  
+`git diff`, `git show`, `git revert -e / -n`,  
+`git restore`, `git reset`, `git stash`.
