@@ -1,73 +1,64 @@
-# 📝 TP Git – Commandes de base
+# 📝 TP Git – Branches, merge et rebase (sans conflits)
 
 ## 🎯 Objectif
-Pratiquer les commandes essentielles de Git sur un dépôt local, sans utiliser les branches ni les merges.
+Pratiquer les commandes Git liées aux **branches**, aux **fusions** et au **rebase**, sans gérer les conflits.
 
 ---
 
-## 1. Initialisation
-- Crée un dossier de travail et entre dedans.
-- Initialise un dépôt Git.
-- Vérifie l’état du dépôt.
+## 1. Créer et naviguer entre les branches
+- Crée une nouvelle branche `feature` pour développer une nouvelle fonctionnalité.
+- Vérifie la branche active.
+- Change de branche vers `main`.
+- Reviens sur `feature`.
+- Liste toutes les branches du dépôt.
 
 ---
 
-## 2. Premier commit
-- Crée un fichier `notes.txt` avec du texte.
-- Vérifie l’état du dépôt.
-- Ajoute le fichier au suivi.
-- Fais un commit avec un message explicite.
-- Affiche l’historique des commits.
+## 2. Travailler sur plusieurs branches
+- Modifie `notes.txt` sur `feature` et fais un commit.
+- Change de branche sur `main` et fais un commit sur un fichier différent.
 
 ---
 
-## 3. Modifier et valider
-- Ajoute une nouvelle ligne dans `notes.txt`.
-- Vérifie l’état.
-- Visualise les différences.
-- Ajoute le fichier et fais un nouveau commit.
-- Affiche l’historique sous forme condensée.
+## 3. Fast-forward merge
+- Reviens sur `main`.
+- Fusionne la branche `feature` dans `main` avec un fast-forward merge si possible.
+- Vérifie l’historique des commits.
 
 ---
 
-## 4. Travailler avec plusieurs fichiers
-- Crée deux fichiers : `todo.txt` et `draft.txt`.
-- Ajoute uniquement `todo.txt` au suivi et fais un commit.
-- Vérifie que `draft.txt` reste non suivi.
+## 4. Three-way merge
+- Crée deux branches `feature1` et `feature2` à partir de `main`.
+- Modifie des fichiers différents sur les deux branches.
+- Fais des commits séparés.
+- Reviens sur `main` et fais un three-way merge de `feature1` et `feature2`.
+- Vérifie l’historique.
 
 ---
 
-## 5. Explorer l’historique
-- Affiche les détails d’un commit précis.
-- Montre les différences introduites par ce commit.
-- Affiche l’historique avec graphes.
+## 5. Squash and merge (simulé localement)
+- Sur une branche `feature_squash`, fais plusieurs petits commits.
+- Reviens sur `main` et applique un squash merge pour intégrer tous les commits de `feature_squash` en un seul.
+- Vérifie l’historique condensé.
 
 ---
 
-## 6. Annuler un commit avec revert
-- Crée une modification dans `todo.txt` et fais un commit.
-- Annule ce commit avec `git revert -e` ou `git revert -n`.
-- Vérifie l’historique pour constater le commit de revert.
+## 6. Rebase (sans conflits)
+- Crée une branche `feature_rebase` à partir de `main`.
+- Fais quelques commits dessus.
+- Pendant ce temps, ajoute un commit sur `main` sur un fichier différent.
+- Rebase `feature_rebase` sur `main`.
+- Vérifie que l’historique de `feature_rebase` est maintenant linéaire.
 
 ---
 
-## 7. Revenir en arrière dans l’espace de travail
-- Modifie `notes.txt` puis annule les changements non ajoutés.
-- Modifie encore `notes.txt`, ajoute-le à l’index puis retire-le sans perdre les modifs.
-- Vérifie l’état à chaque étape.
-
----
-
-## 8. Prendre des snapshots intermédiaires
-- Crée et commit un fichier `readme.md`.
-- Modifie `readme.md`.
-- Stocke les changements temporairement.
-- Vérifie l’état du dépôt.
-- Récupère les changements stockés.
+## 7. Pratique générale
+- Liste toutes les branches.
+- Montre l’historique sous forme graphique.
+- Supprime les branches locales qui ne sont plus nécessaires.
 
 ---
 
 ## 🚀 Commandes à pratiquer
-`git init`, `git status`, `git add`, `git commit`, `git log`, `git log --oneline`,  
-`git diff`, `git show`, `git revert -e / -n`,  
-`git restore`, `git reset`, `git stash`.
+`git branch`, `git checkout`, `git merge`, `git log --oneline --graph --decorate`,  
+`git rebase`, `git stash`, `git revert`.
